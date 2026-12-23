@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trytalent.ai — hire on proof</title>
+<meta name="description" content="trytalent.ai is the talent network where people show the work. No CVs, no cover letters — just proof.">
+<link rel="canonical" href="https://trytalent.ai/">
+<meta property="og:title" content="trytalent.ai — hire on proof">
+<meta property="og:description" content="The talent network where people show the work. No CVs, no cover letters.">
+<meta property="og:url" content="https://trytalent.ai/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9ff3d'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23070a0f'%3Et%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #07090d; --panel: #0e1219; --panel-2: #111823; --line: #1e2735;
+    --text: #e8eef7; --dim: #8b9bb3; --accent: #c9ff3d; --accent-ink: #0a1103;
+    --violet: #8b7bff; --cyan: #4dd7ff; --rose: #ff7b9a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 500px at 78% -10%, rgba(201,255,61,.10), transparent 60%),
+      radial-gradient(700px 500px at 8% 12%, rgba(139,123,255,.10), transparent 60%),
+      radial-gradient(700px 500px at 60% 100%, rgba(77,215,255,.06), transparent 60%);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 20; padding: 14px 0;
+    background: rgba(7,9,13,.72); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(30,39,53,.7);
+  }
+  .nav .inner { display: flex; align-items: center; gap: 26px; }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+  .brand span { color: var(--accent); }
+  .nav nav { display: flex; gap: 22px; margin-left: 6px; }
+  .nav nav a { color: var(--dim); font-size: 14px; }
+  .nav nav a:hover { color: var(--text); }
+  .nav .spacer { flex: 1; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; border: 1px solid transparent;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); font-weight: 600; }
+  .btn.ghost:hover { border-color: #33415a; }
+  .btn.sm { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
+
+  /* hero */
+  .hero { padding: 84px 0 48px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
+    border: 1px solid #2a3a2a; border-radius: 999px; background: rgba(201,255,61,.07);
+    color: var(--accent); font-size: 12.5px; letter-spacing: .02em;
+  }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  h1 {
+    margin: 20px 0 16px; font-size: clamp(44px, 8vw, 92px); line-height: .96;
+    letter-spacing: -.045em; font-weight: 800; max-width: 900px;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { max-width: 560px; color: var(--dim); font-size: 18px; margin: 0 0 28px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero .tiny { color: var(--dim); font-size: 13px; margin-top: 12px; }
+  .stats { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 46px; }
+  .stats div b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stats div span { color: var(--dim); font-size: 13px; }
+
+  /* sections */
+  section { padding: 46px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0 0 8px; }
+  .sub { color: var(--dim); margin: 0 0 26px; max-width: 640px; }
+  .kicker { color: var(--accent); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+
+  /* pool */
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .search {
+    flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px;
+  }
+  .search input { flex: 1; background: none; border: 0; outline: none; padding: 11px 0; }
+  .search svg { opacity: .5; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cat {
+    padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--dim); cursor: pointer; font-size: 13px;
+  }
+  .cat.on { background: var(--text); color: #0b0e14; border-color: var(--text); font-weight: 600; }
+  .count { color: var(--dim); font-size: 13px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card .top { display: flex; gap: 11px; align-items: center; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; color: #0a0e15; flex: none;
+  }
+  .who b { display: block; font-size: 14.5px; letter-spacing: -.01em; }
+  .who span { color: var(--dim); font-size: 12.5px; }
+  .skills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .skill {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 6px;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); color: #b9c6d9;
+  }
+  .proof { color: var(--dim); font-size: 13px; margin: 0; flex: 1; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dim); }
+  .live { color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .new-tag { color: var(--accent); font-size: 11px; margin-left: 6px; }
+
+  /* how */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .step .n { color: var(--accent); font-weight: 800; letter-spacing: .05em; font-size: 13px; }
+  .step h3 { margin: 10px 0 6px; font-size: 18px; letter-spacing: -.01em; }
+  .step p { margin: 0; color: var(--dim); font-size: 13.5px; }
+
+  /* forms */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .panel h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
+  .panel p.hint { color: var(--dim); font-size: 13px; margin: 0 0 16px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--dim); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%; background: #0a0e15; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: #35486a; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+  .msg.ok { color: var(--accent); }
+  .msg.err { color: var(--rose); }
+  .panel .btn { width: 100%; margin-top: 4px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--dim); font-size: 13px; }
+  footer .fin { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+  @media (max-width: 780px) {
+    .nav nav { display: none; }
+    .steps { grid-template-columns: 1fr; }
+    .duo { grid-template-columns: 1fr; }
+    .stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap inner">
+    <a class="brand" href="#">trytalent<span>.ai</span></a>
+    <nav>
+      <a href="#talent">Talent</a>
+      <a href="#how">How it works</a>
+      <a href="#join">For talent</a>
+      <a href="#hire">For companies</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn sm" href="#join">Join free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="pill"><i></i> open beta · 12,400+ talent on the list</span>
+    <h1>Hire on <em>proof.</em><br>Not on pedigree.</h1>
+    <p class="lead">trytalent.ai is the talent network where people show the work. No CVs, no cover letters — a profile, a track record, and a direct line.</p>
+    <div class="actions">
+      <a class="btn" href="#join">Join as talent</a>
+      <a class="btn ghost" href="#hire">Post a role</a>
+    </div>
+    <div class="tiny">Free for talent · No placement fees on your first hire</div>
+    <div class="stats">
+      <div><b>12,400+</b><span>talent profiles</span></div>
+      <div><b>340</b><span>companies hiring</span></div>
+      <div><b>4.9 / 5</b><span>offer acceptance</span></div>
+      <div><b>48 h</b><span>median time to first match</span></div>
+    </div>
+  </section>
+
+  <section id="talent" class="wrap">
+    <div class="kicker">the pool</div>
+    <h2>People who have already shipped.</h2>
+    <p class="sub">Every card is a track record — search it, filter it, add your own.</p>
+
+    <div class="controls">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="search name, role, skill…" autocomplete="off">
+      </div>
+      <div class="chips" id="cats"></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="kicker">how it works</div>
+    <h2>Three moves. No middlemen.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Show the proof</h3>
+        <p>One line about what you shipped and what it did. No formatting, no keyword games.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Get matched</h3>
+        <p>Companies search the pool directly and reach out when your track record fits the role.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Talk like adults</h3>
+        <p>No take-home tests, no 5-round loops. A conversation and a paid trial if it goes well.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="wrap">
+    <div class="duo">
+      <form class="panel" id="talentForm" novalidate>
+        <h3>For talent</h3>
+        <p class="hint">Drop your proof. Your profile goes live instantly.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="tName">Name</label>
+            <input id="tName" name="name" placeholder="Ada Lovelace" required>
+          </div>
+          <div class="field">
+            <label for="tEmail">Email</label>
+            <input id="tEmail" name="email" type="email" placeholder="ada@mail.com" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="tRole">Role</label>
+            <input id="tRole" name="role" placeholder="AI Engineer" required>
+          </div>
+          <div class="field">
+            <label for="tCat">Category</label>
+            <select id="tCat" name="cat">
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Product</option>
+              <option>Growth</option>
+              <option>AI/ML</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tSkills">Skills (comma separated)</label>
+          <input id="tSkills" name="skills" placeholder="Python, PyTorch, RAG" required>
+        </div>
+        <div class="field">
+          <label for="tProof">One line of proof</label>
+          <input id="tProof" name="proof" placeholder="Shipped a 7B model at 120ms p50" required>
+        </div>
+        <button class="btn" type="submit">Publish my profile</button>
+        <div class="msg" id="tMsg" role="status"></div>
+      </form>
+
+      <form class="panel" id="hireForm" novalidate>
+        <h3 id="hire">For companies</h3>
+        <p class="hint">Post a role. We send matched profiles within 24 hours.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="cCompany">Company</label>
+            <input id="cCompany" name="company" placeholder="Acme Labs" required>
+          </div>
+          <div class="field">
+            <label for="cEmail">Work email</label>
+            <input id="cEmail" name="email" type="email" placeholder="you@acme.dev" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cRole">Role</label>
+          <input id="cRole" name="role" placeholder="Senior Backend Engineer" required>
+        </div>
+        <div class="field">
+          <label for="cStack">Stack / must-haves</label>
+          <input id="cStack" name="stack" placeholder="Go, Postgres, Kafka" required>
+        </div>
+        <div class="field">
+          <label for="cRange">Budget (annual)</label>
+          <input id="cRange" name="range" placeholder="$120k–$160k">
+        </div>
+        <button class="btn ghost" type="submit">Post the role</button>
+        <div class="msg" id="cMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <span>© 2026 trytalent.ai — hire on proof.</span>
+    <span>no CVs were harmed in the making of this network</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var BASE = [
+    { name: "Maya Okafor",     role: "Senior Frontend Engineer", cat: "Engineering", skills: ["React", "TypeScript", "WebGL"],      proof: "Shipped 14 production apps. 3.2k★ in open source.", live: true },
+    { name: "Dmitri Volkov",   role: "Staff Backend Engineer",   cat: "Engineering", skills: ["Go", "Postgres", "Kafka"],         proof: "Built a payments ledger handling 40M events/day.", live: true },
+    { name: "Sana Iqbal",      role: "Product Designer",         cat: "Design",      skills: ["Figma", "Design systems", "Motion"], proof: "Redesigned onboarding for a 2M-user app: +34% activation.", live: true },
+    { name: "Tomás Ferreira",  role: "AI Engineer",              cat: "AI/ML",       skills: ["PyTorch", "RAG", "vLLM"],          proof: "Fine-tuned and served 7B models at 120ms p50.", live: true },
+    { name: "Aiko Tanaka",     role: "Growth Lead",              cat: "Growth",      skills: ["SEO", "Lifecycle", "Analytics"],   proof: "Grew a dev tool from 0 to 100k signups.", live: false },
+    { name: "Leo Brennan",     role: "Product Manager",          cat: "Product",     skills: ["Discovery", "SQL", "Pricing"],     proof: "Owned a B2B roadmap from pilot to 18 enterprise accounts.", live: true },
+    { name: "Priya Nair",      role: "Platform Engineer",        cat: "Engineering", skills: ["Kubernetes", "Terraform", "AWS"],  proof: "Cut cloud spend 41% in one quarter.", live: true },
+    { name: "Jonas Weiß",      role: "Motion Designer",          cat: "Design",      skills: ["After Effects", "Lottie", "Blender"], proof: "Motion systems for 3 product launches.", live: false },
+    { name: "Nia Adeyemi",     role: "MLOps Engineer",           cat: "AI/ML",       skills: ["Python", "Ray", "Triton"],         proof: "Trained a 40B model fleet on 64 GPUs.", live: true },
+    { name: "Marco Rossi",     role: "Fullstack Engineer",       cat: "Engineering", skills: ["Next.js", "Node", "SQLite"],       proof: "Solo-built and sold a SaaS with 800 paying users.", live: true },
+    { name: "Hana Kim",        role: "Brand Designer",           cat: "Design",      skills: ["Identity", "Type", "Webflow"],     proof: "Brands for 11 funded startups.", live: true },
+    { name: "Rui Chen",        role: "Data Engineer",            cat: "Engineering", skills: ["Spark", "dbt", "Airflow"],         proof: "Cut daily warehouse refresh from 6h to 40m.", live: true },
+    { name: "Ana Alvarez",     role: "Content Strategist",       cat: "Growth",      skills: ["Editorial", "SEO"],                proof: "Ranked 200 pages in 6 months.", live: false },
+    { name: "Kwame Mensah",    role: "QA Engineer",              cat: "Engineering", skills: ["Playwright", "k6", "CI"],          proof: "Automated 1,400 e2e tests; release time 3 days → 3 hours.", live: true }
+  ];
+
+  var COLORS = ["#c9ff3d", "#8b7bff", "#4dd7ff", "#ff7b9a", "#ffc857", "#5be49b"];
+  var LS = "trytalent_profiles_v1";
+  var CATS = ["All", "Engineering", "Design", "Product", "Growth", "AI/ML"];
+
+  var state = { cat: "All", q: "" };
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(LS) || "[]") || []; } catch (e) { saved = []; }
+
+  var grid = document.getElementById("grid");
+  var countEl = document.getElementById("count");
+  var catsEl = document.getElementById("cats");
+  var qEl = document.getElementById("q");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
+
+  function colorFor(name) {
+    var h = 0, i;
+    for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return COLORS[h % COLORS.length];
+  }
+
+  function all() {
+    return saved.concat(BASE);
+  }
+
+  function match(t) {
+    if (state.cat !== "All" && t.cat !== state.cat) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (t.name + " " + t.role + " " + t.skills.join(" ") + " " + t.proof).toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function render() {
+    var list = all().filter(match);
+    var total = all().length;
+    countEl.textContent = "showing " + list.length + " of " + total + " talent";
+    grid.innerHTML = list.map(function (t) {
+      var isNew = t.fresh ? '<span class="new-tag">new</span>' : "";
+      return '<article class="card">' +
+        '<div class="top">' +
+          '<div class="avatar" style="background:' + colorFor(t.name) + '">' + esc(initials(t.name)) + '</div>' +
+          '<div class="who"><b>' + esc(t.name) + isNew + '</b><span>' + esc(t.role) + '</span></div>' +
+        '</div>' +
+        '<div class="skills">' + t.skills.map(function (s) { return '<span class="skill">' + esc(s) + '</span>'; }).join("") + '</div>' +
+        '<p class="proof">' + esc(t.proof) + '</p>' +
+        '<div class="foot"><span>' + esc(t.cat) + '</span>' +
+          (t.live ? '<span class="live"><i></i>available</span>' : '<span>open to offers</span>') +
+        '</div></article>';
+    }).join("") || '<p class="sub">no one matches that — try another word or category.</p>';
+  }
+
+  function renderCats() {
+    catsEl.innerHTML = CATS.map(function (c) {
+      return '<button type="button" class="cat' + (c === state.cat ? " on" : "") + '" data-c="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+  }
+
+  catsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-c]");
+    if (!b) return;
+    state.cat = b.getAttribute("data-c");
+    renderCats(); render();
+  });
+
+  qEl.addEventListener("input", function () { state.q = qEl.value; render(); });
+
+  /* --- talent signup --- */
+  document.getElementById("talentForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var name = f.name.value.trim(), email = f.email.value.trim(), role = f.role.value.trim();
+    var skills = f.skills.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var proof = f.proof.value.trim(), cat = f.cat.value;
+    var msg = document.getElementById("tMsg");
+
+    if (!name || !role || !proof || !skills.length) { msg.className = "msg err"; msg.textContent = "fill every field — proof is the point."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "that email doesn't look right."; return; }
+
+    saved.unshift({ name: name, role: role, cat: cat, skills: skills, proof: proof, live: true, fresh: true, email: email });
+    try { localStorage.setItem(LS, JSON.stringify(saved)); } catch (err) {}
+    f.reset();
+    msg.className = "msg ok";
+    msg.textContent = "you're on the list — profile is live below.";
+    state.cat = "All"; state.q = ""; qEl.value = "";
+    renderCats(); render();
+    document.getElementById("talent").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* --- company post --- */
+  document.getElementById("hireForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var company = f.company.value.trim(), email = f.email.value.trim(), role = f.role.value.trim(), stack = f.stack.value.trim();
+    var msg = document.getElementById("cMsg");
+    if (!company || !role || !stack) { msg.className = "msg err"; msg.textContent = "company, role and stack are required."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "that email doesn't look right."; return; }
+    var key = "trytalent_roles_v1";
+    try {
+      var roles = JSON.parse(localStorage.getItem(key) || "[]") || [];
+      roles.unshift({ company: company, role: role, stack: stack, range: f.range.value.trim(), at: Date.now() });
+      localStorage.setItem(key, JSON.stringify(roles));
+    } catch (err) {}
+    f.reset();
+    msg.className = "msg ok";
+    msg.textContent = "role posted — matched profiles land in your inbox within 24h.";
+  });
+
+  renderCats(); render();
+})();
+</script>
+</body>
+</html>
